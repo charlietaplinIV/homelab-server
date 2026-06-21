@@ -1,0 +1,12 @@
+[Unit]
+Description=Cursor homelab worker reconnect check
+Wants=network-online.target cursor-agent-worker.service
+After=network-online.target cursor-agent-worker.service
+
+[Service]
+Type=oneshot
+User=root
+Environment=HOME=/DATA
+Environment=PATH=/DATA/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WorkingDirectory=/DATA/projects/my-app
+ExecStart=/DATA/projects/my-app/scripts/worker-reconnect-check.sh

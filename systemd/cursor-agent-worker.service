@@ -1,0 +1,20 @@
+[Unit]
+Description=Cursor Cloud Agent Worker (homelab)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+Environment=HOME=/DATA
+Environment=PATH=/DATA/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WorkingDirectory=/DATA/projects/my-app
+ExecStart=/DATA/.local/bin/agent worker start --name homelab --worker-dir /DATA/projects/my-app --verbose
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
